@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Lupus Electronics LUPUSEC",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "LUPUSEC alarm: arm, disarm, door and motion sensors, siren",
+    "fr": "Intégration Lupus Electronics LUPUSEC pour Gladys Assistant.",
+    "de": "Lupus Electronics LUPUSEC-Integration für Gladys Assistant.",
+    "es": "Integración de Lupus Electronics LUPUSEC para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-lupus-electronics-lupusec:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-lupus-electronics-lupusec/main/cover.png",
+  "categories": ["security"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
