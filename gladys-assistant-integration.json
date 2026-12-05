@@ -4,176 +4,461 @@
   "name": "Lupus Electronics LUPUSEC",
   "description": {
     "en": "LUPUSEC alarm: arm, disarm, door and motion sensors, siren",
-    "fr": "Intégration Lupus Electronics LUPUSEC pour Gladys Assistant.",
-    "de": "Lupus Electronics LUPUSEC-Integration für Gladys Assistant.",
-    "es": "Integración de Lupus Electronics LUPUSEC para Gladys Assistant."
+    "fr": "Alarme LUPUSEC : armer, désarmer, capteurs de porte et de mouvement, sirène",
+    "de": "LUPUSEC-Alarmanlage: scharf/unscharf, Tür- und Bewegungsmelder, Sirene",
+    "es": "Alarma LUPUSEC: armar, desarmar, sensores de puerta y movimiento, sirena"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-lupus-electronics-lupusec:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-lupus-electronics-lupusec/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the address and the web interface login of your LUPUSEC panel. Everything stays on your home network.",
+        "fr": "Saisissez l'adresse et l'identifiant de l'interface web de votre centrale LUPUSEC. Tout reste sur votre réseau local.",
+        "de": "Geben Sie Adresse und Zugangsdaten der Weboberfläche Ihrer LUPUSEC-Zentrale ein. Alles bleibt in Ihrem Heimnetz.",
+        "es": "Introduzca la dirección y el acceso a la interfaz web de su central LUPUSEC. Todo permanece en su red local."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Panel address",
+        "fr": "Adresse de la centrale",
+        "de": "Adresse der Zentrale",
+        "es": "Dirección de la central"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or name of the panel, with an optional port.",
+        "fr": "Adresse IP ou nom de la centrale, avec un port facultatif.",
+        "de": "IP-Adresse oder Name der Zentrale, optional mit Port.",
+        "es": "Dirección IP o nombre de la central, con puerto opcional."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "use_https",
+      "type": "boolean",
+      "label": {
+        "en": "Use HTTPS",
+        "fr": "Utiliser HTTPS",
+        "de": "HTTPS verwenden",
+        "es": "Usar HTTPS"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "Enable if the panel web interface is served over HTTPS.",
+        "fr": "À activer si l'interface web de la centrale est en HTTPS.",
+        "de": "Aktivieren, wenn die Weboberfläche der Zentrale per HTTPS erreichbar ist.",
+        "es": "Actívelo si la interfaz web de la central usa HTTPS."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": false
+    },
+    {
+      "key": "allow_self_signed",
+      "type": "boolean",
+      "label": {
+        "en": "Accept the self-signed certificate",
+        "fr": "Accepter le certificat auto-signé",
+        "de": "Selbstsigniertes Zertifikat akzeptieren",
+        "es": "Aceptar el certificado autofirmado"
+      },
+      "description": {
+        "en": "The panel uses a self-signed certificate: keep this on for HTTPS.",
+        "fr": "La centrale utilise un certificat auto-signé : laissez activé en HTTPS.",
+        "de": "Die Zentrale nutzt ein selbstsigniertes Zertifikat: bei HTTPS aktiviert lassen.",
+        "es": "La central usa un certificado autofirmado: déjelo activado con HTTPS."
+      },
+      "required": false,
+      "default": true
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the panel is read, in seconds (10 minimum).",
+        "fr": "Fréquence de lecture de la centrale, en secondes (10 minimum).",
+        "de": "Wie oft die Zentrale gelesen wird, in Sekunden (mindestens 10).",
+        "es": "Frecuencia de lectura de la central, en segundos (mínimo 10)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 30,
+      "min": 10,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_mode_changed",
+      "label": {
+        "en": "Alarm mode changed",
+        "fr": "Mode de l'alarme modifié",
+        "de": "Alarmmodus geändert",
+        "es": "Modo de alarma cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The panel was armed or disarmed (from the panel, a remote or the app).",
+        "fr": "La centrale a été armée ou désarmée (centrale, télécommande ou appli).",
+        "de": "Die Zentrale wurde scharf oder unscharf geschaltet (Zentrale, Fernbedienung oder App).",
+        "es": "La central fue armada o desarmada (central, mando o app)."
+      },
+      "fields": [
+        {
+          "key": "mode",
+          "type": "multi_select",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
+          "options": [
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "armed_away",
+              "label": {
+                "en": "Armed (away)",
+                "fr": "Armée (absence)",
+                "de": "Scharf (abwesend)",
+                "es": "Armada (ausente)"
+              }
+            },
+            {
+              "value": "armed_home",
+              "label": {
+                "en": "Armed (home)",
+                "fr": "Armée (présence)",
+                "de": "Scharf (anwesend)",
+                "es": "Armada (en casa)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
+      "description": {
+        "en": "The panel sounds the siren.",
+        "fr": "La centrale fait sonner la sirène.",
+        "de": "Die Zentrale löst die Sirene aus.",
+        "es": "La central hace sonar la sirena."
+      },
+      "variables": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode when triggered",
+            "fr": "Mode au déclenchement",
+            "de": "Modus beim Auslösen",
+            "es": "Modo al activarse"
+          }
+        }
+      ]
+    },
+    {
+      "key": "door_opened",
+      "label": {
+        "en": "Door or window opened",
+        "fr": "Porte ou fenêtre ouverte",
+        "de": "Tür oder Fenster geöffnet",
+        "es": "Puerta o ventana abierta"
+      },
+      "description": {
+        "en": "A door or window contact reports it was opened.",
+        "fr": "Un contact de porte ou de fenêtre signale une ouverture.",
+        "de": "Ein Tür- oder Fensterkontakt meldet eine Öffnung.",
+        "es": "Un contacto de puerta o ventana indica una apertura."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Contact",
+            "fr": "Contact",
+            "de": "Kontakt",
+            "es": "Contacto"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "motion_detected",
+      "label": {
+        "en": "Motion detected",
+        "fr": "Mouvement détecté",
+        "de": "Bewegung erkannt",
+        "es": "Movimiento detectado"
+      },
+      "description": {
+        "en": "A motion detector saw movement.",
+        "fr": "Un détecteur de mouvement a vu bouger quelque chose.",
+        "de": "Ein Bewegungsmelder hat eine Bewegung erkannt.",
+        "es": "Un detector de movimiento ha visto movimiento."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Detector",
+            "fr": "Détecteur",
+            "de": "Melder",
+            "es": "Detector"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_alarm_mode",
+      "label": {
+        "en": "Arm or disarm the alarm",
+        "fr": "Armer ou désarmer l'alarme",
+        "de": "Alarm scharf oder unscharf schalten",
+        "es": "Armar o desarmar la alarma"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Set the panel to disarmed, armed (away) or armed (home).",
+        "fr": "Passe la centrale en désarmée, armée (absence) ou armée (présence).",
+        "de": "Setzt die Zentrale auf unscharf, scharf (abwesend) oder scharf (anwesend).",
+        "es": "Pone la central en desarmada, armada (ausente) o armada (en casa)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "armed_away",
+              "label": {
+                "en": "Armed (away)",
+                "fr": "Armée (absence)",
+                "de": "Scharf (abwesend)",
+                "es": "Armada (ausente)"
+              }
+            },
+            {
+              "value": "armed_home",
+              "label": {
+                "en": "Armed (home)",
+                "fr": "Armée (présence)",
+                "de": "Scharf (anwesend)",
+                "es": "Armada (en casa)"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Angewandter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Refresh the alarm status",
+        "fr": "Rafraîchir l'état de l'alarme",
+        "de": "Alarmstatus aktualisieren",
+        "es": "Actualizar el estado de la alarma"
+      },
+      "description": {
+        "en": "Read the panel now and return its mode.",
+        "fr": "Lit la centrale maintenant et renvoie son mode.",
+        "de": "Liest die Zentrale jetzt und liefert ihren Modus.",
+        "es": "Lee la central ahora y devuelve su modo."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        },
+        {
+          "key": "open_sensors",
+          "type": "number",
+          "label": {
+            "en": "Open or active sensors",
+            "fr": "Capteurs ouverts ou actifs",
+            "de": "Offene oder aktive Sensoren",
+            "es": "Sensores abiertos o activos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alarm_status",
+      "label": {
+        "en": "Alarm",
+        "fr": "Alarme",
+        "de": "Alarm",
+        "es": "Alarma"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Alarm mode, siren, active sensors and arm/disarm buttons.",
+        "fr": "Mode de l'alarme, sirène, capteurs actifs et boutons armer/désarmer.",
+        "de": "Alarmmodus, Sirene, aktive Sensoren und Schaltflächen scharf/unscharf.",
+        "es": "Modo de alarma, sirena, sensores activos y botones armar/desarmar."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
   ]
 }

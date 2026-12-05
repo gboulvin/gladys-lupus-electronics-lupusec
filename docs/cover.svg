@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#12263a"/>
+  <rect y="400" width="800" height="134" fill="#0c1a29"/>
+  <!-- shield -->
+  <path d="M400 70 L520 112 V220 C520 290 470 332 400 360 C330 332 280 290 280 220 V112 Z" fill="#e30613"/>
+  <path d="M400 92 L500 127 V220 C500 277 460 312 400 336 C340 312 300 277 300 220 V127 Z" fill="#12263a"/>
+  <!-- padlock -->
+  <rect x="360" y="195" width="80" height="62" rx="8" fill="#ffffff"/>
+  <path d="M376 195 V176 C376 154 424 154 424 176 V195" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="400" cy="224" r="8" fill="#e30613"/>
+  <rect x="396" y="224" width="8" height="20" rx="3" fill="#e30613"/>
+  <!-- radio waves: sensors -->
+  <g fill="none" stroke="#e30613" stroke-width="8" stroke-linecap="round" opacity="0.9">
+    <path d="M565 160 C590 185 590 235 565 260"/>
+    <path d="M595 135 C640 175 640 245 595 285"/>
+    <path d="M235 160 C210 185 210 235 235 260"/>
+    <path d="M205 135 C160 175 160 245 205 285"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="54" fill="#ffffff">Lupus Electronics</text>
+  <text x="400" y="494" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="46" fill="#e30613">LUPUSEC</text>
+</svg>
