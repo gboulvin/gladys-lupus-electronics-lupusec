@@ -12,6 +12,19 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Lupus Electronics LUPUSEC integration, created from the Gladys JavaScript template.
+- Local client of the LUPUSEC panel (HTTP/HTTPS, basic authentication), polled at a configurable interval.
+- Alarm panel device (arm away, arm home, siren state) and one device per door/window contact and motion detector.
+- Scene triggers: alarm mode changed, alarm triggered, door or window opened, motion detected.
+- Scene actions: arm or disarm the alarm, refresh the alarm status.
+- Dashboard widget "Alarm" with live state, active sensors and arm / disarm buttons.
+- "Test the connection" button, cover image, and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather example and sample scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-lupus-electronics-lupusec/commits/main

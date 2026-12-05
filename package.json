@@ -2,7 +2,7 @@
   "name": "gladys-lupus-electronics-lupusec",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Lupus Electronics LUPUSEC alarm integration for Gladys Assistant: arm, disarm, door and motion sensors, siren.",
   "type": "module",
   "main": "index.js",
   "scripts": {
