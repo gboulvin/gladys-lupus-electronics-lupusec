@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 
 - Local client of the LUPUSEC panel (HTTP/HTTPS, basic authentication), polled at a configurable interval.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather example and sample scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-lupus-electronics-lupusec/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-lupus-electronics-lupusec/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-lupus-electronics-lupusec/releases/tag/v1.1.0

@@ -8,8 +8,8 @@
     "de": "LUPUSEC-Alarmanlage: scharf/unscharf, Tür- und Bewegungsmelder, Sirene",
     "es": "Alarma LUPUSEC: armar, desarmar, sensores de puerta y movimiento, sirena"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-lupus-electronics-lupusec:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-lupus-electronics-lupusec:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-lupus-electronics-lupusec/main/cover.png",
   "categories": ["security"],
